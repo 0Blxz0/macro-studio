@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Macro Studio – in-game badge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #050608; font-family: 'Segoe UI Variable Text', 'Segoe UI', Inter, system-ui, sans-serif; color: #f6f3ec">
+
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; background: #1b2230">
+    <span style="padding: 10px 16px; border-radius: 10px; border: 1px dashed #4a5468; color: #a9b2c3; font-size: 15px">[Game window]</span>
+    <div role="status" style="position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 18px 0 16px; border-radius: 19px; background: rgba(12,13,16,0.9); border: 1px solid rgba(229,72,77,0.65); white-space: nowrap">
+      <span style="width: 9px; height: 9px; border-radius: 5px; background: #e5484d"></span>
+      <span style="font-weight: 700; font-size: 13px; letter-spacing: 1px; color: #ffa3a6">REC</span>
+      <span style="font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums">12.4s</span>
+      <span style="width: 1px; height: 16px; background: #2e323c"></span>
+      <span style="font-size: 13px; color: #c4c3be"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 700; color: #f6f3ec">F9</span> to stop</span>
+    </div>
+  </div>
+
+  <div style="position: relative; display: flex; align-items: center; justify-content: center; background: #1b2230">
+    <span style="padding: 10px 16px; border-radius: 10px; border: 1px dashed #4a5468; color: #a9b2c3; font-size: 15px">[Game window]</span>
+    <div role="status" style="position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 18px 0 16px; border-radius: 19px; background: rgba(12,13,16,0.9); border: 1px solid {{accentLine}}; white-space: nowrap">
+      <span style="width: 9px; height: 9px; border-radius: 5px; background: {{accent}}"></span>
+      <span style="font-weight: 700; font-size: 13px; letter-spacing: 1px; color: #ecd3a0">PLAY</span>
+      <span style="font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums">42%</span>
+      <span style="font-size: 13px; color: #c4c3be">loop 1 / 3</span>
+      <span style="width: 1px; height: 16px; background: #2e323c"></span>
+      <span style="font-size: 13px; color: #c4c3be"><span style="font-family: 'JetBrains Mono', Consolas, monospace; font-weight: 700; color: #f6f3ec">F11</span> to stop</span>
+      <span style="position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px; border-radius: 1px; background: #2e323c"></span>
+      <span style="position: absolute; left: 18px; bottom: -1px; width: 42%; height: 2px; border-radius: 1px; background: {{accent}}"></span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#d6b67a","options":["#d6b67a","#9ec5ff","#c6a0f6","#7fd1ae"]},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#d6b67a';
+    return { accent, accentLine: accent + 'a6' };
+  }
+}
+</script>
+</body>
+</html>

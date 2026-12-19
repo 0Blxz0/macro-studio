@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Macro Studio – library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; display: flex; flex-wrap: wrap; background: #0a0b0e; color: #eceae4; font-family: 'Segoe UI Variable Text', 'Segoe UI', Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.4">
+
+<aside style="flex: 1 1 264px; box-sizing: border-box; padding: 26px 18px 20px; background: #0e1014; border-right: 1px solid #1b1d23; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 12px; padding: 0 2px">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#111317" stroke="{{accent}}" stroke-width="1.5"></rect><path d="M16 12.5v15l12-7.5z" fill="{{accent}}"></path><circle cx="30" cy="10" r="3.6" fill="#e5484d"></circle></svg>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 19px; font-weight: 600; color: #f6f3ec; letter-spacing: -0.2px">Macro Studio</span>
+      <span style="font-size: 10px; font-weight: 700; letter-spacing: 2.4px; color: #b8975c">RECORD · REPLAY · REPEAT</span>
+    </div>
+  </div>
+
+  <label style="display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 0 12px; height: 42px; border-radius: 11px; background: #13151a; border: 1px solid #23262e; color: #80838c">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8"></circle><path d="M10.6 10.6 14 14"></path></svg>
+    <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Search macros</span>
+    <input type="search" placeholder="Search macros" style="flex: 1 1 auto; min-width: 0; background: transparent; border: none; outline: none; color: #eceae4; font: inherit">
+  </label>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 4px 0">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: #80838c">LIBRARY</span>
+    <span style="font-size: 12px; color: #80838c">{{macroCount}}</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+    <sc-for list="{{macros}}" as="m" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; border-radius: 13px; background: {{m.bg}}; border: 1px solid {{m.border}}">
+        <button type="button" onClick="{{m.open}}" style="flex: 1 1 auto; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 10px 0 10px 12px; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer">
+          <span style="flex: 0 0 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 11px; font-size: 16px; font-weight: 600; background: {{m.tileBg}}; border: 1px solid {{m.tileBorder}}; color: {{m.tileFg}}">{{m.initial}}</span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 600; color: {{m.nameFg}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.name}}</span>
+            <span style="font-size: 12px; color: #8d8f96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.sub}}</span>
+          </span>
+        </button>
+        <button type="button" onClick="{{m.toggle}}" aria-pressed="{{m.pressed}}" aria-label="{{m.checkLabel}}" style="flex: 0 0 44px; width: 44px; height: 44px; margin-right: 6px; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer">
+          <sc-if value="{{m.checked}}" hint-placeholder-val="{{false}}">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="{{accent}}"></circle><path d="M6 10.2l2.7 2.7L14 7.6" fill="none" stroke="#1a1408" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </sc-if>
+          <sc-if value="{{m.unchecked}}" hint-placeholder-val="{{true}}">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.3" fill="none" stroke="#5d6069" stroke-width="1.4"></circle></svg>
+          </sc-if>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{hasChecked}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 12px; background: rgba(214,182,122,0.08); border: 1px solid rgba(214,182,122,0.32)">
+      <span style="flex: 1 1 auto; font-weight: 600; color: #ecd3a0">{{checkedText}}</span>
+      <button type="button" onClick="{{askDelete}}" style="min-height: 36px; padding: 0 14px; border-radius: 9px; background: rgba(229,72,77,0.12); border: 1px solid rgba(229,72,77,0.5); color: #ffb0b2; font: inherit; font-weight: 600; cursor: pointer">{{deleteText}}</button>
+      <button type="button" onClick="{{clearChecks}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; cursor: pointer">Clear</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{noChecked}}" hint-placeholder-val="{{true}}">
+    <p style="margin: 0; padding: 0 4px; font-size: 12px; color: #80838c">Tick the circles to select several</p>
+  </sc-if>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <button type="button" style="min-height: 38px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Rename</button>
+    <button type="button" style="min-height: 38px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Duplicate</button>
+    <button type="button" onClick="{{askDelete}}" style="min-height: 38px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Delete</button>
+    <button type="button" style="min-height: 38px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Import…</button>
+    <button type="button" style="min-height: 38px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Export…</button>
+    <button type="button" onClick="{{tickAll}}" style="min-height: 38px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">{{tickAllText}}</button>
+  </div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 36px 28px; display: flex; flex-direction: column; gap: 18px">
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 12px; background: #15130e; border: 1px solid #3b3220">
+    <span style="flex: 1 1 320px; color: #d2bf95">Running without administrator rights. Games that run as admin ignore playback and hotkeys.</span>
+    <button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 9px; background: transparent; border: 1px solid #b8975c; color: #ecd3a0; font: inherit; font-weight: 600; cursor: pointer">Restart as admin</button>
+  </div>
+
+  <header style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.8px; color: #b8975c">MACRO</span>
+      <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.4px; color: #f6f3ec">{{title}}</h1>
+      <span style="color: #8d8f96">{{recorded}}</span>
+    </div>
+    <div role="status" style="display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 16px 0 14px; border-radius: 17px; background: {{pillBg}}; border: 1px solid {{pillBorder}}; color: {{pillFg}}; font-weight: 600; font-size: 13px">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: {{pillDot}}"></span>
+      <span>{{pillText}}</span>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
+    <div style="padding: 12px 16px; border-radius: 14px; background: #111317; border: 1px solid #1f2229; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">DURATION</span>
+      <span style="font-size: 20px; font-weight: 600; color: #eceae4">{{statDuration}}</span>
+    </div>
+    <div style="padding: 12px 16px; border-radius: 14px; background: #111317; border: 1px solid #1f2229; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">EVENTS</span>
+      <span style="font-size: 20px; font-weight: 600; color: #eceae4">{{statEvents}}</span>
+    </div>
+    <div style="padding: 12px 16px; border-radius: 14px; background: #111317; border: 1px solid #1f2229; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">KEY PRESSES</span>
+      <span style="font-size: 20px; font-weight: 600; color: #eceae4">{{statKeys}}</span>
+    </div>
+    <div style="padding: 12px 16px; border-radius: 14px; background: #111317; border: 1px solid #1f2229; display: flex; flex-direction: column; gap: 3px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">CLICKS</span>
+      <span style="font-size: 20px; font-weight: 600; color: #eceae4">{{statClicks}}</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+    <button type="button" onClick="{{record}}" disabled="{{recDisabled}}" style="min-height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 22px; border-radius: 16px; background: {{recBg}}; border: 1px solid {{recBorder}}; color: {{recFg}}; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">
+      <sc-if value="{{isRec}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="currentColor"></rect></svg></sc-if>
+      <sc-if value="{{notRec}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="currentColor"></circle></svg></sc-if>
+      <span style="flex: 1 1 auto; text-align: left">{{recLabel}}</span>
+      <span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 7px; border: 1px solid {{recCap}}">F9</span>
+    </button>
+    <button type="button" onClick="{{play}}" disabled="{{playDisabled}}" style="min-height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 22px; border-radius: 16px; background: {{playBg}}; border: 1px solid {{playBorder}}; color: {{playFg}}; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">
+      <sc-if value="{{isPlay}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="currentColor"></rect></svg></sc-if>
+      <sc-if value="{{notPlay}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z" fill="currentColor"></path></svg></sc-if>
+      <span style="flex: 1 1 auto; text-align: left">{{playLabel}}</span>
+      <span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 7px; border: 1px solid {{playCap}}">F10</span>
+    </button>
+    <button type="button" onClick="{{stop}}" style="min-height: 66px; display: flex; align-items: center; gap: 14px; padding: 0 16px 0 22px; border-radius: 16px; background: #1a1d24; border: 1px solid #2a2d35; color: #eceae4; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="currentColor"></rect></svg>
+      <span style="flex: 1 1 auto; text-align: left">Stop</span>
+      <span style="font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 7px; border: 1px solid #3a3e48; color: #c4c3be">F11</span>
+    </button>
+  </div>
+
+  <div role="progressbar" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progressNow}}" style="height: 4px; border-radius: 2px; background: #15171c; overflow: hidden">
+    <div style="height: 4px; width: {{progressWidth}}; background: {{accent}}"></div>
+  </div>
+
+  <section aria-label="Playback settings" style="padding: 16px 22px 18px; border-radius: 16px; background: #111317; border: 1px solid #1f2229; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px; align-items: end">
+    <label style="display: flex; flex-direction: column; gap: 7px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">SPEED</span>
+      <select value="{{speed}}" onChange="{{onSpeed}}" style="height: 40px; padding: 0 10px; border-radius: 10px; background: #181a20; border: 1px solid #262931; color: #eceae4; font: inherit">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1">1× (exact)</option>
+        <option value="2">2×</option>
+        <option value="5">5×</option>
+        <option value="0">Instant</option>
+      </select>
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 7px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">LOOPS (0 = ∞)</span>
+      <input type="number" min="0" value="{{loops}}" onChange="{{onLoops}}" style="height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: #181a20; border: 1px solid #262931; color: #eceae4; font: inherit">
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 7px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">DELAY BETWEEN LOOPS (MS)</span>
+      <input type="number" min="0" step="100" value="{{delay}}" onChange="{{onDelay}}" style="height: 40px; box-sizing: border-box; padding: 0 12px; border-radius: 10px; background: #181a20; border: 1px solid #262931; color: #eceae4; font: inherit">
+    </label>
+    <fieldset style="margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 7px; min-width: 0">
+      <legend style="padding: 0; margin-bottom: 7px; font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #80838c">MOUSE MODE</legend>
+      <div style="display: flex; gap: 3px; padding: 3px; border-radius: 11px; background: #181a20; border: 1px solid #262931">
+        <button type="button" onClick="{{modeGame}}" aria-pressed="{{gamePressed}}" style="flex: 1 1 0; min-height: 34px; border-radius: 8px; border: none; background: {{gameBg}}; color: {{gameFg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Game</button>
+        <button type="button" onClick="{{modeDesk}}" aria-pressed="{{deskPressed}}" style="flex: 1 1 0; min-height: 34px; border-radius: 8px; border: none; background: {{deskBg}}; color: {{deskFg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Desktop</button>
+      </div>
+    </fieldset>
+  </section>
+
+  <div style="display: flex; gap: 26px; border-bottom: 1px solid #1b1d23">
+    <button type="button" onClick="{{tabTimeline}}" aria-pressed="{{tlPressed}}" style="min-height: 44px; padding: 0 2px; background: none; border: none; border-bottom: 2px solid {{tlLine}}; color: {{tlFg}}; font: inherit; font-weight: 600; cursor: pointer">Timeline</button>
+    <button type="button" onClick="{{tabHotkeys}}" aria-pressed="{{hkPressed}}" style="min-height: 44px; padding: 0 2px; background: none; border: none; border-bottom: 2px solid {{hkLine}}; color: {{hkFg}}; font: inherit; font-weight: 600; cursor: pointer">Hotkeys</button>
+    <button type="button" onClick="{{tabOptions}}" aria-pressed="{{opPressed}}" style="min-height: 44px; padding: 0 2px; background: none; border: none; border-bottom: 2px solid {{opLine}}; color: {{opFg}}; font: inherit; font-weight: 600; cursor: pointer">Options</button>
+  </div>
+
+  <sc-if value="{{showTimeline}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <label style="display: flex; align-items: center; gap: 10px; min-height: 36px; color: #d4d3ce; cursor: pointer">
+          <input type="checkbox" checked="{{showMoves}}" onChange="{{toggleMoves}}" style="width: 18px; height: 18px; accent-color: #d6b67a; margin: 0">
+          <span>Show mouse movement</span>
+        </label>
+        <span style="flex: 1 1 auto; text-align: right; font-size: 12px; color: #80838c">Double-click a Δ value to change a delay</span>
+        <button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Delete selected</button>
+      </div>
+      <div style="overflow-x: auto; border-radius: 14px; border: 1px solid #1b1d23; background: #0e1014">
+        <table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+          <thead>
+            <tr>
+              <th scope="col" style="text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #80838c; border-bottom: 1px solid #1b1d23">#</th>
+              <th scope="col" style="text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #80838c; border-bottom: 1px solid #1b1d23">TIME</th>
+              <th scope="col" style="text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #80838c; border-bottom: 1px solid #1b1d23">Δ PREV (MS)</th>
+              <th scope="col" style="text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #80838c; border-bottom: 1px solid #1b1d23">EVENT</th>
+              <th scope="col" style="text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #80838c; border-bottom: 1px solid #1b1d23">DETAILS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+              <tr style="background: {{r.bg}}">
+                <td style="padding: 8px 14px; color: #80838c">{{r.n}}</td>
+                <td style="padding: 8px 14px; font-variant-numeric: tabular-nums">{{r.time}}</td>
+                <td style="padding: 8px 14px; font-variant-numeric: tabular-nums">{{r.delta}}</td>
+                <td style="padding: 8px 14px; font-weight: 600; color: {{r.color}}">{{r.event}}</td>
+                <td style="padding: 8px 14px; color: #d4d3ce">{{r.detail}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showHotkeys}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 6px">
+      <p style="margin: 0; max-width: 680px; color: #8d8f96">Hotkeys work everywhere, even while a game has focus, and are never recorded. Click a binding, then press a key or combo.</p>
+      <sc-for list="{{hotkeys}}" as="h" hint-placeholder-count="3">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <span style="flex: 0 0 210px; font-weight: 600; color: #d4d3ce">{{h.label}}</span>
+          <button type="button" onClick="{{h.capture}}" style="min-width: 220px; min-height: 44px; padding: 0 16px; text-align: left; border-radius: 10px; background: {{h.bg}}; border: 1px solid {{h.border}}; color: #ecd3a0; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 14px; font-weight: 700; cursor: pointer">{{h.key}}</button>
+          <button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 9px; background: #14161b; border: 1px solid #23262e; color: #c4c3be; font: inherit; font-size: 13px; cursor: pointer">Clear</button>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showOptions}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 6px">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 32px; color: #d4d3ce; cursor: pointer">
+            <input type="checkbox" checked="{{o.on}}" onChange="{{o.toggle}}" style="width: 18px; height: 18px; accent-color: #d6b67a; margin: 0">
+            <span>{{o.label}}</span>
+          </label>
+        </sc-for>
+      </div>
+      <div style="flex: 1 1 340px; padding: 16px 18px; border-radius: 14px; background: #111317; border: 1px solid #1f2229; color: #a3a49f; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: #b8975c">TIPS</span>
+        <p style="margin: 0">Game mode replays camera movement; Desktop mode replays exact cursor positions.</p>
+        <p style="margin: 0">Start and stop with hotkeys so the game keeps focus.</p>
+        <p style="margin: 0">If a game runs as administrator, Macro Studio must too.</p>
+      </div>
+    </div>
+  </sc-if>
+</main>
+
+<sc-if value="{{confirm}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(5,6,8,0.72)">
+    <div role="dialog" aria-modal="true" aria-labelledby="del-title" style="width: 100%; max-width: 420px; box-sizing: border-box; padding: 24px; border-radius: 18px; background: #14161b; border: 1px solid #2a2d35; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="del-title" style="margin: 0; font-size: 20px; font-weight: 600; color: #f6f3ec">{{confirmTitle}}</h2>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{doomed}}" as="d" hint-placeholder-count="2">
+          <li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #0e1014; color: #d4d3ce">
+            <span style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(214,182,122,0.08); border: 1px solid rgba(214,182,122,0.25); color: #d6b67a; font-weight: 600; font-size: 13px">{{d.initial}}</span>
+            <span>{{d.name}}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <p style="margin: 0; color: #8d8f96">Deleted macros can't be recovered.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px">
+        <button type="button" onClick="{{cancelDelete}}" style="min-height: 40px; padding: 0 18px; border-radius: 10px; background: #1a1d24; border: 1px solid #2e323c; color: #eceae4; font: inherit; cursor: pointer">Cancel</button>
+        <button type="button" onClick="{{confirmDelete}}" style="min-height: 40px; padding: 0 18px; border-radius: 10px; background: #c23a40; border: 1px solid #c23a40; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer">{{deleteText}}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["ready","recording","playing","batch"],"default":"ready"},"accent":{"editor":"color","default":"#d6b67a","options":["#d6b67a","#9ec5ff","#c6a0f6","#7fd1ae"]},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const scene = props.scene || 'ready';
+    this.state = {
+      macros: [
+        { id: 'a', name: '合战', initial: '合', mode: 'Game', dur: '7m 14.2s', events: '12,008', keys: '1,342', clicks: '286', date: 'Oct 23, 2026 · 16:47' },
+        { id: 'b', name: '爬塔', initial: '爬', mode: 'Game', dur: '31.2s', events: '3,267', keys: '214', clicks: '38', date: 'Oct 23, 2026 · 15:30' },
+        { id: 'c', name: 'Restart auto-play', initial: 'R', mode: 'Desktop', dur: '2.10s', events: '6', keys: '1', clicks: '1', date: 'Oct 24, 2026 · 09:12' },
+        { id: 'd', name: 'Daily sign-in', initial: 'D', mode: 'Desktop', dur: '18.4s', events: '412', keys: '0', clicks: '9', date: 'Oct 24, 2026 · 09:20' }
+      ],
+      current: 'b',
+      checked: scene === 'batch' ? ['c', 'd'] : [],
+      status: scene === 'recording' ? 'rec' : scene === 'playing' ? 'play' : 'idle',
+      confirm: scene === 'batch',
+      tab: 'timeline',
+      mode: 'game',
+      speed: '1',
+      loops: '1',
+      delay: '0',
+      showMoves: false,
+      capturing: null,
+      opts: { moves: true, badge: true, top: false, tray: false }
+    };
+  }
+
+  doomedIds() {
+    const s = this.state;
+    return s.checked.length ? s.checked : (s.current ? [s.current] : []);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const accent = this.props.accent ?? '#d6b67a';
+    const cur = s.macros.find((m) => m.id === s.current) || null;
+    const set = (patch) => () => this.setState(patch);
+    const checkedSet = new Set(s.checked);
+    const rec = s.status === 'rec';
+    const play = s.status === 'play';
+
+    const macros = s.macros.map((m) => {
+      const sel = cur && m.id === cur.id;
+      const on = checkedSet.has(m.id);
+      return {
+        ...m,
+        sub: m.dur + ' · ' + m.events + ' events · ' + m.mode,
+        bg: sel ? '#1a1d24' : 'transparent',
+        border: sel ? '#2e323c' : 'transparent',
+        tileBg: sel ? 'rgba(214,182,122,0.12)' : 'rgba(214,182,122,0.05)',
+        tileBorder: sel ? 'rgba(214,182,122,0.4)' : 'rgba(214,182,122,0.18)',
+        tileFg: sel ? '#ecd3a0' : accent,
+        nameFg: sel ? '#f6f3ec' : '#d4d3ce',
+        checked: on,
+        unchecked: !on,
+        pressed: on ? 'true' : 'false',
+        checkLabel: 'Select ' + m.name,
+        open: set({ current: m.id }),
+        toggle: () => this.setState({ checked: on ? s.checked.filter((x) => x !== m.id) : [...s.checked, m.id] })
+      };
+    });
+
+    const allTicked = s.macros.length > 0 && s.checked.length === s.macros.length;
+    const doomed = this.doomedIds().map((id) => s.macros.find((m) => m.id === id)).filter(Boolean);
+    const n = doomed.length;
+
+    const baseRows = [
+      ['0.400 s', '400.00', 'Key ↓', 'W', '#ecd3a0'],
+      ['0.580 s', '180.00', 'Key ↑', 'W', '#ecd3a0'],
+      ['0.750 s', '170.00', 'Key ↓', 'A', '#ecd3a0'],
+      ['0.930 s', '180.00', 'Key ↑', 'A', '#ecd3a0'],
+      ['1.240 s', '310.00', 'Mouse ↓', 'Left button  (960, 540)', '#9ec5ff'],
+      ['2.640 s', '1400.00', 'Mouse ↑', 'Left button  (960, 540)', '#9ec5ff'],
+      ['3.120 s', '480.00', 'Wheel', '−120', '#c6a0f6'],
+      ['3.500 s', '380.00', 'Key ↓', 'Space', '#ecd3a0']
+    ];
+    const moveRows = [
+      ['1.008 s', '8.00', 'Move (raw)', 'dx +4   dy −1', '#80838c'],
+      ['1.016 s', '8.00', 'Move (raw)', 'dx +5   dy −1', '#80838c']
+    ];
+    const list = s.showMoves ? [...baseRows.slice(0, 4), ...moveRows, ...baseRows.slice(4)] : baseRows;
+    const rows = list.map((r, i) => ({ n: String(i + 1), time: r[0], delta: r[1], event: r[2], detail: r[3], color: r[4], bg: i % 2 ? '#111317' : 'transparent' }));
+
+    const hkDefs = [['record', 'Start / stop recording', 'F9'], ['play', 'Play / stop playback', 'F10'], ['stop', 'Stop everything', 'F11']];
+    const hotkeys = hkDefs.map(([id, label, key]) => {
+      const cap = s.capturing === id;
+      return {
+        label, key: cap ? 'Press a key…' : key,
+        bg: cap ? 'rgba(214,182,122,0.12)' : '#14161b',
+        border: cap ? accent : '#262931',
+        capture: () => this.setState({ capturing: cap ? null : id })
+      };
+    });
+
+    const optDefs = [['moves', 'Record mouse movement'], ['badge', 'Show a recording / playback badge on top of games'], ['top', 'Keep this window on top'], ['tray', 'Minimize to the system tray']];
+    const options = optDefs.map(([id, label]) => ({
+      label, on: !!s.opts[id],
+      toggle: () => this.setState({ opts: { ...s.opts, [id]: !s.opts[id] } })
+    }));
+
+    const tab = (id) => ({ fg: s.tab === id ? '#f6f3ec' : '#80838c', line: s.tab === id ? accent : 'transparent', pressed: s.tab === id ? 'true' : 'false' });
+    const tl = tab('timeline'), hk = tab('hotkeys'), op = tab('options');
+
+    const pill = rec
+      ? { bg: 'rgba(229,72,77,0.12)', border: 'rgba(229,72,77,0.55)', fg: '#ffa3a6', dot: '#e5484d', text: 'Recording   12.4s' }
+      : play
+        ? { bg: 'rgba(214,182,122,0.12)', border: 'rgba(214,182,122,0.55)', fg: '#ecd3a0', dot: accent, text: 'Playing   42%   ·   loop 1 / 3' }
+        : { bg: '#1a1d24', border: '#23262e', fg: '#a3a49f', dot: '#5d6069', text: 'Ready' };
+
+    return {
+      accent,
+      macros,
+      macroCount: String(s.macros.length),
+      hasChecked: s.checked.length > 0,
+      noChecked: s.checked.length === 0,
+      checkedText: s.checked.length + ' selected',
+      deleteText: n > 1 ? 'Delete ' + n : 'Delete',
+      tickAllText: allTicked ? 'Untick all' : 'Tick all',
+      tickAll: () => this.setState({ checked: allTicked ? [] : s.macros.map((m) => m.id) }),
+      clearChecks: set({ checked: [] }),
+      askDelete: () => { if (this.doomedIds().length) this.setState({ confirm: true }); },
+      cancelDelete: set({ confirm: false }),
+      confirmDelete: () => {
+        const gone = new Set(this.doomedIds());
+        const left = s.macros.filter((m) => !gone.has(m.id));
+        this.setState({ macros: left, checked: [], confirm: false, current: gone.has(s.current) ? (left[0] ? left[0].id : null) : s.current });
+      },
+      confirm: s.confirm,
+      confirmTitle: n > 1 ? 'Delete these ' + n + ' macros?' : 'Delete this macro?',
+      doomed,
+
+      title: cur ? cur.name : 'No macro yet',
+      recorded: cur ? 'Recorded ' + cur.date : 'Press Record, or F9, to capture your first macro.',
+      statDuration: cur ? cur.dur : '—',
+      statEvents: cur ? cur.events : '—',
+      statKeys: cur ? cur.keys : '—',
+      statClicks: cur ? cur.clicks : '—',
+
+      pillBg: pill.bg, pillBorder: pill.border, pillFg: pill.fg, pillDot: pill.dot, pillText: pill.text,
+
+      isRec: rec, notRec: !rec, isPlay: play, notPlay: !play,
+      recLabel: rec ? 'Stop recording' : 'Record',
+      recBg: play ? '#111317' : rec ? 'rgba(229,72,77,0.12)' : '#c23a40',
+      recBorder: play ? '#1f2229' : rec ? '#e5484d' : '#c23a40',
+      recFg: play ? '#5d6069' : rec ? '#ffa3a6' : '#ffffff',
+      recCap: play ? '#23262e' : 'rgba(255,255,255,0.35)',
+      recDisabled: play,
+      record: () => this.setState({ status: rec ? 'idle' : 'rec' }),
+      playLabel: play ? 'Stop playback' : 'Play',
+      playBg: rec ? '#111317' : accent,
+      playBorder: rec ? '#1f2229' : accent,
+      playFg: rec ? '#5d6069' : '#1a1408',
+      playCap: rec ? '#23262e' : 'rgba(26,20,8,0.35)',
+      playDisabled: rec || !cur,
+      play: () => this.setState({ status: play ? 'idle' : 'play' }),
+      stop: set({ status: 'idle' }),
+      progressWidth: play ? '42%' : '0%',
+      progressNow: play ? '42' : '0',
+
+      speed: s.speed, loops: s.loops, delay: s.delay,
+      onSpeed: (e) => this.setState({ speed: e.target.value }),
+      onLoops: (e) => this.setState({ loops: e.target.value }),
+      onDelay: (e) => this.setState({ delay: e.target.value }),
+      gameBg: s.mode === 'game' ? 'rgba(214,182,122,0.16)' : 'transparent',
+      gameFg: s.mode === 'game' ? '#ecd3a0' : '#8d8f96',
+      deskBg: s.mode === 'desk' ? 'rgba(214,182,122,0.16)' : 'transparent',
+      deskFg: s.mode === 'desk' ? '#ecd3a0' : '#8d8f96',
+      gamePressed: s.mode === 'game' ? 'true' : 'false',
+      deskPressed: s.mode === 'desk' ? 'true' : 'false',
+      modeGame: set({ mode: 'game' }),
+      modeDesk: set({ mode: 'desk' }),
+
+      tlFg: tl.fg, tlLine: tl.line, tlPressed: tl.pressed,
+      hkFg: hk.fg, hkLine: hk.line, hkPressed: hk.pressed,
+      opFg: op.fg, opLine: op.line, opPressed: op.pressed,
+      tabTimeline: set({ tab: 'timeline' }),
+      tabHotkeys: set({ tab: 'hotkeys' }),
+      tabOptions: set({ tab: 'options' }),
+      showTimeline: s.tab === 'timeline',
+      showHotkeys: s.tab === 'hotkeys',
+      showOptions: s.tab === 'options',
+
+      showMoves: s.showMoves,
+      toggleMoves: () => this.setState({ showMoves: !s.showMoves }),
+      rows,
+      hotkeys,
+      options
+    };
+  }
+}
+</script>
+</body>
+</html>
